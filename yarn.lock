@@ -1259,7 +1259,7 @@ available-typed-arrays@^1.0.7:
   dependencies:
     possible-typed-array-names "^1.0.0"
 
-aws-cdk-lib@^2.161.0:
+aws-cdk-lib@^2.280.1:
   version "2.280.1"
   resolved "https://registry.yarnpkg.com/aws-cdk-lib/-/aws-cdk-lib-2.280.1.tgz#f4ad157eb1b3c11fb9a4217506209e4dbf12199f"
   integrity sha512-BLhuR9WWnO7UwUA3ZaXZIbaEs6kAbSPL1idPMY3GXSR67dFn4ayal6OJdKNm4vbzNGX7RoFQUjQbSmm51Flkpg==
@@ -1541,7 +1541,7 @@ console-static-text@^0.3.5:
   resolved "https://registry.yarnpkg.com/console-static-text/-/console-static-text-0.3.7.tgz#9a22871f659ff59c372e2b12df4aa99f4f1c0b88"
   integrity sha512-HfGbifAJJaJIkWKnDJJBmHS2jiw88Kacf7s1Dzcs6mVLzsY+lGKTZ1CajRbTZvn/7VxPOV7nUefFcIB+pain+w==
 
-constructs@^10.5.0, constructs@^10.5.1:
+constructs@^10.5.0, constructs@^10.8.1:
   version "10.8.1"
   resolved "https://registry.yarnpkg.com/constructs/-/constructs-10.8.1.tgz#83877700caa85fdfee9eacd16fd4be16393a7aa6"
   integrity sha512-98yGXYyhePqPYh3cYu8nzBERmAhC0DONe3UD03okK0nehZ7hYP4wgZuf02a04+uOWxnTJ5Rpp5m0GRNpwyLGGA==
