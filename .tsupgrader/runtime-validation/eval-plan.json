@@ -1,0 +1,47 @@
+{
+  "projectType": "other",
+  "setup": [
+    {
+      "command": "yarn",
+      "args": ["install", "--frozen-lockfile"]
+    }
+  ],
+  "assertions": [
+    {
+      "name": "compile",
+      "kind": "process",
+      "command": "yarn",
+      "args": ["compile"],
+      "verificationMethod": "exit-code",
+      "expected": "0",
+      "timeoutSeconds": 180
+    },
+    {
+      "name": "tests-pass",
+      "kind": "process",
+      "command": "yarn",
+      "args": ["test"],
+      "verificationMethod": "test-results",
+      "expected": "0",
+      "timeoutSeconds": 300
+    },
+    {
+      "name": "cdk-synthesizes",
+      "kind": "process",
+      "command": "yarn",
+      "args": ["synth"],
+      "verificationMethod": "exit-code",
+      "expected": "0",
+      "timeoutSeconds": 300
+    },
+    {
+      "name": "eslint",
+      "kind": "process",
+      "command": "yarn",
+      "args": ["eslint"],
+      "verificationMethod": "exit-code",
+      "expected": "0",
+      "timeoutSeconds": 180
+    }
+  ]
+}

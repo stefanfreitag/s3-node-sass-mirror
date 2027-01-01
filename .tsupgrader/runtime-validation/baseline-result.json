@@ -1,0 +1,190 @@
+{
+  "planHash": "defe718d28265c27b0c283ca003956534aab461fc1a186c382105db5db88fe29",
+  "phase": "baseline",
+  "recordedAtUtc": "2027-01-01T12:16:20.3800497Z",
+  "retryCount": 0,
+  "resetBaseline": false,
+  "complete": true,
+  "result": {
+    "setupSucceeded": true,
+    "setupDurationMs": 3568,
+    "setupFailureOutput": null,
+    "assertions": [
+      {
+        "name": "compile",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "yarn run v1.22.22\n$ projen compile\nDone in 0.41s.\n",
+        "durationMs": 782
+      },
+      {
+        "name": "tests-pass",
+        "kind": "process",
+        "verificationMethod": "test-results",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "yarn run v1.22.22\n$ projen test\n\uD83D\uDC7E test | jest --passWithNoTests --updateSnapshot\nts-jest[config] (WARN) \u001B[94mmessage\u001B[0m\u001B[90m TS151002: \u001B[0mUsing hybrid module kind (Node16/18/Next) is only supported in \u0022isolatedModules: true\u0022. Please set \u0022isolatedModules: true\u0022 in your tsconfig.json. To disable this message, you can set \u0022diagnostics.ignoreCodes\u0022 to include 151002 in your ts-jest config. See more at https://kulshekhar.github.io/ts-jest/docs/getting-started/options/diagnostics\nPASS test/node_sass_mirror.test.ts\n  \u2713 Stack contains required AWS Lambda (1 ms)\n\n----------|---------|----------|---------|---------|-------------------\nFile      | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s \n----------|---------|----------|---------|---------|-------------------\nAll files |       0 |        0 |       0 |       0 |                   \n----------|---------|----------|---------|---------|-------------------\nTest Suites: 1 passed, 1 total\nTests:       1 passed, 1 total\nSnapshots:   0 total\nTime:        2.923 s\nRan all test suites.\n\uD83D\uDC7E test \u00BB eslint | eslint --ext .ts,.tsx --fix --no-error-on-unmatched-pattern src test build-tools .projenrc.js\nDone in 13.35s.\n",
+        "durationMs": 13798,
+        "testResults": {
+          "testFramework": "jest",
+          "runnerDetectedFrom": "package_json",
+          "testsTotal": 1,
+          "testsPassed": 1,
+          "testsFailed": 0,
+          "testsSkipped": 0,
+          "parseFailed": false
+        }
+      },
+      {
+        "name": "cdk-synthesizes",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "yarn run v1.22.22\n$ projen synth\n\uD83D\uDC7E synth | cdk synth\nAI agent detected\nnpm warn Unknown env config \u0022argv\u0022. This will stop working in the next major version of npm. See \u0060npm help npmrc\u0060 for supported config options.\nnpm warn Unknown env config \u0022version-git-tag\u0022. This will stop working in the next major version of npm. See \u0060npm help npmrc\u0060 for supported config options.\nnpm warn Unknown env config \u0022version-commit-hooks\u0022. This will stop working in the next major version of npm. See \u0060npm help npmrc\u0060 for supported config options.\nnpm warn Unknown env config \u0022version-tag-prefix\u0022. This will stop working in the next major version of npm. See \u0060npm help npmrc\u0060 for supported config options.\nnpm warn Unknown env config \u0022version-git-message\u0022. This will stop working in the next major version of npm. See \u0060npm help npmrc\u0060 for supported config options.\nnpm warn Unknown env config \u0022scripts-prepend-node-path\u0022. This will stop working in the next major version of npm. See \u0060npm help npmrc\u0060 for supported config options.\nnpm warn Unknown env config \u0022argv\u0022. This will stop working in the next major version of npm. See \u0060npm help npmrc\u0060 for supported config options.\nnpm warn Unknown env config \u0022version-git-tag\u0022. This will stop working in the next major version of npm. See \u0060npm help npmrc\u0060 for supported config options.\nnpm warn Unknown env config \u0022version-commit-hooks\u0022. This will stop working in the next major version of npm. See \u0060npm help npmrc\u0060 for supported config options.\nnpm warn Unknown env config \u0022version-tag-prefix\u0022. This will stop working in the next major version of npm. See \u0060npm help npmrc\u0060 for supported config options.\nnpm warn Unknown env config \u0022version-git-message\u0022. This will stop working in the next major version of npm. See \u0060npm help npmrc\u0060 for supported config options.\nnpm warn Unknown env config \u0022scripts-prepend-node-path\u0022. This will stop working in the next major version of npm. See \u0060npm help npmrc\u0060 for supported config options.\nsrc/main.ts:14:5\nWARNING V1 pipeline type is implicitly selected when \u0060pipelineType\u0060 is not set. If you want to use V2 type, set \u0060PipelineType.V2\u0060. (Construct Annotations)\n   PipelineStack/node-sass-mirror-app-pipeline\n   Acknowledge with \u0027Annotation::@aws-cdk/aws-codepipeline:unspecifiedPipelineType\u0027\nResources:\n  nodesassmirrorapppipelinePipelineArtifactsBucketEBFDA5AF:\n    Type: AWS::S3::Bucket\n    Properties:\n      BucketEncryption:\n        ServerSideEncryptionConfiguration:\n          - ServerSideEncryptionByDefault:\n              SSEAlgorithm: aws:kms\n      PublicAccessBlockConfiguration:\n        BlockPublicAcls: true\n        BlockPublicPolicy: true\n        IgnorePublicAcls: true\n        RestrictPublicBuckets: true\n    UpdateReplacePolicy: Retain\n    DeletionPolicy: Retain\n    Metadata:\n      aws:cdk:path: PipelineStack/node-sass-mirror-app-pipeline/Pipeline/ArtifactsBucket/Resource\n  nodesassmirrorapppipelinePipelineArtifactsBucketPolicyC7EB1401:\n    Type: AWS::S3::BucketPolicy\n    Properties:\n      Bucket:\n        Ref: nodesassmirrorapppipelinePipelineArtifactsBucketEBFDA5AF\n      PolicyDocument:\n        Statement:\n          - Action: s3:*\n            Condition:\n              Bool:\n                aws:SecureTransport: \u0022false\u0022\n            Effect: Deny\n            Principal:\n              AWS: \u0022*\u0022\n            Resource:\n              - Fn::GetAtt:\n                  - nodesassmirrorapppipelinePipelineArtifactsBucketEBFDA5AF\n                  - Arn\n              - Fn::Join:\n                  - \u0022\u0022\n                  - - Fn::GetAtt:\n                        - nodesassmirrorapppipelinePipelineArtifactsBucketEBFDA5AF\n                        - Arn\n                    - /*\n        Version: \u00222012-10-17\u0022\n    Metadata:\n      aws:cdk:path: PipelineStack/node-sass-mirror-app-pipeline/Pipeline/ArtifactsBucket/Policy/Resource\n  nodesassmirrorapppipelinePipelineRole29530C62:\n    Type: AWS::IAM::Role\n    Properties:\n      AssumeRolePolicyDocument:\n        Statement:\n          - Action: sts:AssumeRole\n            Effect: Allow\n            Principal:\n              Service: codepipeline.amazonaws.com\n        Version: \u00222012-\n\u2026[truncated]",
+        "durationMs": 10237
+      },
+      {
+        "name": "eslint",
+        "kind": "process",
+        "verificationMethod": "exit-code",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "yarn run v1.22.22\n$ projen eslint\n\uD83D\uDC7E eslint | eslint --ext .ts,.tsx --fix --no-error-on-unmatched-pattern src test build-tools .projenrc.js\nDone in 7.54s.\n",
+        "durationMs": 7740
+      }
+    ],
+    "executions": [
+      {
+        "source": "setup[0]",
+        "resolvedExecutable": "/usr/local/bin/yarn",
+        "args": [
+          "install",
+          "--frozen-lockfile"
+        ],
+        "cwd": "/home/stefan/Private/s3-node-sass-mirror",
+        "env": {},
+        "prependPath": [],
+        "platform": "linux",
+        "nodeExecutable": "/home/stefan/.nvm/versions/node/v24.18.0/bin/node",
+        "nodeVersion": "v24.18.0",
+        "packageManager": "yarn",
+        "packageManagerExecutable": "/usr/local/bin/yarn",
+        "packageManagerVersion": "1.22.22",
+        "cleanup": {
+          "RootProcessId": 33448,
+          "Completed": true,
+          "ProcessesObserved": 1,
+          "ProcessesTerminated": 0,
+          "Failure": null
+        }
+      },
+      {
+        "source": "compile",
+        "resolvedExecutable": "/usr/local/bin/yarn",
+        "args": [
+          "compile"
+        ],
+        "cwd": "/home/stefan/Private/s3-node-sass-mirror",
+        "env": {},
+        "prependPath": [],
+        "platform": "linux",
+        "nodeExecutable": "/home/stefan/.nvm/versions/node/v24.18.0/bin/node",
+        "nodeVersion": "v24.18.0",
+        "packageManager": "yarn",
+        "packageManagerExecutable": "/usr/local/bin/yarn",
+        "packageManagerVersion": "1.22.22",
+        "cleanup": {
+          "RootProcessId": 33498,
+          "Completed": true,
+          "ProcessesObserved": 1,
+          "ProcessesTerminated": 0,
+          "Failure": null
+        }
+      },
+      {
+        "source": "tests-pass",
+        "resolvedExecutable": "/usr/local/bin/yarn",
+        "args": [
+          "test"
+        ],
+        "cwd": "/home/stefan/Private/s3-node-sass-mirror",
+        "env": {},
+        "prependPath": [],
+        "platform": "linux",
+        "nodeExecutable": "/home/stefan/.nvm/versions/node/v24.18.0/bin/node",
+        "nodeVersion": "v24.18.0",
+        "packageManager": "yarn",
+        "packageManagerExecutable": "/usr/local/bin/yarn",
+        "packageManagerVersion": "1.22.22",
+        "cleanup": {
+          "RootProcessId": 33522,
+          "Completed": true,
+          "ProcessesObserved": 1,
+          "ProcessesTerminated": 0,
+          "Failure": null
+        }
+      },
+      {
+        "source": "cdk-synthesizes",
+        "resolvedExecutable": "/usr/local/bin/yarn",
+        "args": [
+          "synth"
+        ],
+        "cwd": "/home/stefan/Private/s3-node-sass-mirror",
+        "env": {},
+        "prependPath": [],
+        "platform": "linux",
+        "nodeExecutable": "/home/stefan/.nvm/versions/node/v24.18.0/bin/node",
+        "nodeVersion": "v24.18.0",
+        "packageManager": "yarn",
+        "packageManagerExecutable": "/usr/local/bin/yarn",
+        "packageManagerVersion": "1.22.22",
+        "cleanup": {
+          "RootProcessId": 33823,
+          "Completed": true,
+          "ProcessesObserved": 1,
+          "ProcessesTerminated": 0,
+          "Failure": null
+        }
+      },
+      {
+        "source": "eslint",
+        "resolvedExecutable": "/usr/local/bin/yarn",
+        "args": [
+          "eslint"
+        ],
+        "cwd": "/home/stefan/Private/s3-node-sass-mirror",
+        "env": {},
+        "prependPath": [],
+        "platform": "linux",
+        "nodeExecutable": "/home/stefan/.nvm/versions/node/v24.18.0/bin/node",
+        "nodeVersion": "v24.18.0",
+        "packageManager": "yarn",
+        "packageManagerExecutable": "/usr/local/bin/yarn",
+        "packageManagerVersion": "1.22.22",
+        "cleanup": {
+          "RootProcessId": 34041,
+          "Completed": true,
+          "ProcessesObserved": 1,
+          "ProcessesTerminated": 0,
+          "Failure": null
+        }
+      }
+    ]
+  }
+}

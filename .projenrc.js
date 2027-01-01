@@ -5,7 +5,8 @@ const { UpgradeDependenciesSchedule } = require('projen/lib/javascript');
 const AUTOMATION_TOKEN = 'PROJEN_GITHUB_TOKEN';
 
 const project = new awscdk.AwsCdkTypeScriptApp({
-  cdkVersion: '2.161.0',
+  cdkVersion: '2.280.1',
+  constructsVersion: '10.8.1',
   name: 's3-node-sass-mirror',
   authorAddress: 'stefan.freitag@udo.edu',
   authorName: 'Stefan Freitag',
@@ -19,6 +20,11 @@ const project = new awscdk.AwsCdkTypeScriptApp({
     announce: false,
   },
   dependabot: false,
+  githubOptions: {
+    pullRequestLintOptions: {
+      trigger: 'pull_request',
+    },
+  },
   depsUpgradeOptions: {
     workflowOptions: {
       schedule: UpgradeDependenciesSchedule.MONTHLY,
